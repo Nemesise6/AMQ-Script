@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AMQ Script Hub
 // @namespace    https://github.com/Nemesise6/AMQ-Script
-// @version      1.0.3
+// @version      1.0.5
 // @description  Browse, filter and install AMQ userscripts and userstyles from inside the game, and request new ones. Open it from the gear menu: "Script Hub".
 // @author       Nemesise
 // @match        https://animemusicquiz.com/*
@@ -31,15 +31,17 @@
     const DATA_URL = `https://raw.githubusercontent.com/${HUB_REPO}/${HUB_BRANCH}/${DATA_PATH}`;
     const REQUEST_LABEL = "script-request";
     const CACHE_HOURS = 1;
-    const VERSION = "1.0.3";
+    const VERSION = "1.0.5";
 
     const W = typeof unsafeWindow !== "undefined" ? unsafeWindow : window;
     if (document.getElementById("loginPage")) return;
 
     const STATUS = {
-        active: { label: "Active", order: 0, tip: "Works with the current AMQ as far as we know (check the last update date)" },
-        deprecated: { label: "Deprecated", order: 1, tip: "Replaced or abandoned: prefer its replacement" },
-        broken: { label: "Broken", order: 2, tip: "Verified not working with the current AMQ" },
+        working: { label: "Working", order: 0, tip: "Tested in game with the current AMQ: works" },
+        active: { label: "Active", order: 1, tip: "Not tested yet: works as far as we know (check the last update date)" },
+        outdated: { label: "Not updated", order: 2, tip: "Works, but some parts look or behave differently since AMQ changed (see the note)" },
+        deprecated: { label: "Deprecated", order: 3, tip: "Replaced or abandoned: prefer its replacement" },
+        broken: { label: "Broken", order: 4, tip: "Tested with the current AMQ: does not work" },
     };
     const AUTHOR_ALIASES = {
         myuki: "Mxyuki", miyuki: "Mxyuki", mxyuki: "Mxyuki",
@@ -411,8 +413,10 @@
                 <label class="shCheck" title="Only scripts that registered in AMQ's Installed Userscripts window can be detected"><input type="checkbox" data-f="installed"${f.installed ? " checked" : ""}> Installed only</label>
                 <span class="shCount">${list.length} / ${d.scripts.length} entries</span>
                 ${hasFilter() ? `<button class="btn btn-default btn-sm" data-act="clear">Clear filters</button>` : ""}
+                <button class="btn btn-default btn-sm${S.legend ? " active" : ""}" data-act="legend" title="What the states and markers mean"><i class="fa fa-question-circle" aria-hidden="true"></i> Legend</button>
                 <button class="btn btn-default btn-sm" data-act="reload" title="Reload the catalog"><i class="fa fa-refresh" aria-hidden="true"></i></button>
             </div>
+            ${S.legend ? renderLegend() : ""}
             ${S.error ? `<p class="shWarn">${esc(S.error)}</p>` : ""}
             <div class="shList">${list.map(renderScript).join("") || `<p class="shEmpty">No script matches these filters.</p>`}</div>
             <p class="shFoot">Catalog updated ${esc(d.updated || "?")}. Missing a script? <a class="clickAble" data-act="tab" data-tab="request">Request it</a>.</p>`;
@@ -467,6 +471,22 @@
         }
         GM_setClipboard(text, "text");
         return "Not in a room: copied, paste it where you want.";
+    }
+
+    function renderLegend() {
+        const row = (mark, text) => `<div class="shLegRow"><span class="shLegMark">${mark}</span><span>${text}</span></div>`;
+        const states = Object.entries(STATUS).map(([k, v]) => row(`<span class="shBadge st-${k}">${esc(v.label)}</span>`, esc(v.tip))).join("");
+        const marks = [
+            row(`<i class="fa fa-star shStar" aria-hidden="true"></i>`, "Essential: recommended to every player"),
+            row(`<span class="shBadge shStyle">Userstyle</span>`, "CSS theme: install it with the Stylus extension, not Tampermonkey"),
+            row(`<span class="shBadge shInstalled">Installed</span>`, "Found in AMQ's Installed Userscripts window (only scripts that register there can be detected)"),
+            row(`<span class="shBadge shUpdate">Update available</span>`, "Your installed version is older than the one in the catalog"),
+            row(`<span class="shNeeds"><i class="fa fa-link" aria-hidden="true"></i> Needs</span>`, "Does not work without the linked script"),
+            row(`<span class="shConflict"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Conflicts</span>`, "Do not use it together with the linked script"),
+            row(`<span class="shConflict shBoth"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> You have both</span>`, "Both conflicting scripts are installed: keep only one"),
+            row(`<span class="shMuted">Discord post</span>`, "Shared on Discord only: open the post to download the file"),
+        ].join("");
+        return `<div class="shLegend"><div><h5>States</h5>${states}</div><div><h5>Markers</h5>${marks}</div></div>`;
     }
 
     function renderScript(s) {
@@ -993,6 +1013,7 @@
                 }
                 case "tag": S.filter.q = el.dataset.tag; break;
                 case "clear": Object.assign(S.filter, EMPTY_FILTER); break;
+                case "legend": S.legend = !S.legend; break;
                 case "reload": await loadData(true); break;
                 case "repo-scripts": Object.assign(S.filter, EMPTY_FILTER, { repo: el.dataset.repo }); S.tab = "scripts"; break;
                 case "copy": GM_setClipboard(el.dataset.url, "text"); el.textContent = "Copied"; return;
@@ -1161,7 +1182,9 @@
             .shCount { margin-left: auto; opacity: 0.7; }
             .shList { display: flex; flex-direction: column; gap: 4px; }
             .shRow { background-color: rgba(0, 0, 0, 0.2); border-left: 3px solid transparent; }
-            .shRow.st-active { border-left-color: #5cb85c; }
+            .shRow.st-working { border-left-color: #5cb85c; }
+            .shRow.st-active { border-left-color: #6f8fa8; }
+            .shRow.st-outdated { border-left-color: #f0ad4e; }
             .shRow.st-deprecated { border-left-color: #888; }
             .shRow.st-broken { border-left-color: #d9534f; }
             .shRow.st-deprecated .shName, .shRow.st-broken .shName { opacity: 0.7; }
@@ -1172,7 +1195,9 @@
             .shVer { opacity: 0.6; font-size: 12px; }
             .shMeta { margin-left: auto; opacity: 0.7; font-size: 12px; }
             .shBadge { font-size: 11px; padding: 1px 7px; border-radius: 3px; font-weight: bold; white-space: nowrap; }
-            .shBadge.st-active { background-color: rgba(92, 184, 92, 0.25); color: #8fd48f; }
+            .shBadge.st-working { background-color: rgba(92, 184, 92, 0.25); color: #8fd48f; }
+            .shBadge.st-active { background-color: rgba(111, 143, 168, 0.25); color: #b4c8d8; }
+            .shBadge.st-outdated { background-color: rgba(240, 173, 78, 0.25); color: #f5c77e; }
             .shBadge.st-deprecated { background-color: rgba(136, 136, 136, 0.3); color: #c0c0c0; }
             .shBadge.st-broken { background-color: rgba(217, 83, 79, 0.3); color: #f08a87; }
             .shBadge.shInstalled { background-color: rgba(68, 151, 234, 0.25); color: #8cc0f5; }
@@ -1193,6 +1218,11 @@
             .shStar { color: #f0c040; }
             .shNeeds { opacity: 0.9; }
             .shConflict { color: #f5c27a; }
+            .shLegend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; background-color: rgba(0, 0, 0, 0.25); padding: 8px 12px; margin: 6px 0; text-align: left; }
+            .shLegend h5 { margin: 2px 0 6px; font-weight: bold; opacity: 0.85; }
+            .shLegRow { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; font-size: 12px; }
+            .shLegMark { flex: 0 0 130px; }
+            @media (max-width: 760px) { .shLegend { grid-template-columns: 1fr; } }
             .shConflict.shBoth { color: #f08a87; }
             .shChips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
             .shChip { background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); padding: 1px 8px; font-size: 12px; }

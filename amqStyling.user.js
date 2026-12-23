@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AMQ Styling
 // @namespace    http://tampermonkey.net/
-// @version      1.0.1
+// @version      1.0.2
 // @description  make amq look decent :thumbsup: (modified: draggable modals, play buttons from Mxyuki's AMQ PlayButton Change)
 // @author       MintyDude, Nemesise
 // @match        https://animemusicquiz.com/*
@@ -23,7 +23,8 @@ function waitForLoad() {
         return scriptsLoaded();
     window.setTimeout(waitForLoad, 500);
 }
-waitForLoad();
+// Deferred so the declarations below exist even if AMQ is already loaded
+window.setTimeout(waitForLoad, 0);
 
 
 

@@ -11,9 +11,11 @@ A catalog of [Anime Music Quiz](https://animemusicquiz.com/) userscripts and use
 ## What you get
 
 - Every known AMQ script, with its author, category, version, last update and a state:
-  - **Active**: works with the current AMQ as far as we know (the last update date is shown)
+  - **Working**: tested in game with the current AMQ
+  - **Active**: not tested yet, works as far as we know (the last update date is shown)
+  - **Not updated**: works, but some parts look or behave differently since AMQ changed (see the note)
   - **Deprecated**: replaced or abandoned (the replacement is linked)
-  - **Broken**: verified not working with the current AMQ
+  - **Broken**: tested with the current AMQ, does not work
 - **Essential** scripts marked with a star, recommended to every player.
 - **Userstyles** (CSS themes) marked as such: install them with [Stylus](https://add0n.com/stylus.html).
 - Search, filters (category, author, state, type, repository) and sorting.
