@@ -1,0 +1,53 @@
+# AMQ Script Hub
+
+A catalog of [Anime Music Quiz](https://animemusicquiz.com/) userscripts and userstyles (CSS themes), browsable **inside the game**.
+
+## Install
+
+1. Install a userscript manager such as [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/).
+2. Click **[amqScriptHub.user.js](https://github.com/Nemesise6/AMQ-Script/raw/main/hub/amqScriptHub.user.js)** and accept the install.
+3. In AMQ, open the gear menu (bottom right) → **Script Hub**.
+
+## What you get
+
+- Every known AMQ script, with its author, category, version, last update and a state:
+  - **Active**: works with the current AMQ as far as we know (the last update date is shown)
+  - **Deprecated**: replaced or abandoned (the replacement is linked)
+  - **Broken**: verified not working with the current AMQ
+- **Essential** scripts marked with a star, recommended to every player.
+- **Userstyles** (CSS themes) marked as such: install them with [Stylus](https://add0n.com/stylus.html).
+- Search, filters (category, author, state, type, repository) and sorting.
+- One-click **Install**, source and repository links.
+- **Installed** / **Update available** badges for scripts that register in AMQ's "Installed Userscripts" window.
+- A **Request a script** form that opens a pre-filled issue here.
+
+## Suggest a script
+
+Use the *Request a script* tab in the hub, or [open a request](https://github.com/Nemesise6/AMQ-Script/issues/new?template=script-request.yml) directly.
+
+## Catalog format
+
+Everything lives in [`scripts.json`](scripts.json): `categories`, `repos` and `scripts`. A script entry:
+
+```json
+{
+  "id": "kempanator-amqMegaCommands",
+  "name": "AMQ Mega Commands",
+  "author": "kempanator",
+  "repo": "kempanator/amq-scripts",
+  "category": "chat",
+  "status": "active",
+  "version": "0.188",
+  "updated": "2026-12-19",
+  "description": "Lots of chat commands...",
+  "note": "optional warning or alternative",
+  "replacedBy": "optional id of the replacement",
+  "tags": ["commands"],
+  "install": "https://github.com/kempanator/amq-scripts/raw/main/amqMegaCommands.user.js",
+  "source": "https://github.com/kempanator/amq-scripts/blob/main/amqMegaCommands.user.js"
+}
+```
+
+Pull requests editing `scripts.json` are welcome too. The maintainer edits it from the hub's Admin tab.
+
+Scripts that give an unfair advantage (answer bots, answer sharing in ranked) are not listed, or carry a warning.

@@ -1,0 +1,44 @@
+name: Script request
+description: Suggest an AMQ userscript for the hub (or a correction to an existing entry)
+title: "[Request] "
+labels: ["script-request"]
+body:
+  - type: input
+    id: type
+    attributes:
+      label: Type
+      description: Userscript (Tampermonkey / Violentmonkey) or Userstyle (CSS theme for Stylus)
+      placeholder: Userscript
+  - type: input
+    id: name
+    attributes:
+      label: Script name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Install or source link
+      description: Link to the .user.js / .user.css file, the style page (userstyles.world, userstyles.org) or the Discord post
+      placeholder: https://github.com/user/repo/blob/main/script.user.js
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author
+  - type: input
+    id: category
+    attributes:
+      label: Category
+      description: "Gameplay & Answering, Game Modes, Battle Royale, Hosting & Lobby, Chat & Social, Stats & Tracking, Song Info & Lists, Quizzes & Anime Lists, Audio & Video, Interface & Design, Avatars & Store, Fixes, Outside the Game"
+  - type: textarea
+    id: description
+    attributes:
+      label: What does it do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful?
