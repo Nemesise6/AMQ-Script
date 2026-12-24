@@ -12,7 +12,7 @@ A catalog of [Anime Music Quiz](https://animemusicquiz.com/) userscripts and use
 
 - Every known AMQ script, with its author, category, version, last update and a state:
   - **Working**: tested in game with the current AMQ
-  - **Active**: not tested yet, works as far as we know (the last update date is shown)
+  - **Untested**: not tested yet, works as far as we know (the last update date is shown)
   - **Not updated**: works, but some parts look or behave differently since AMQ changed (see the note)
   - **Deprecated**: replaced or abandoned (the replacement is linked)
   - **Broken**: tested with the current AMQ, does not work

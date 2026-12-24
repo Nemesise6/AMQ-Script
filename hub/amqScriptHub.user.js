@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AMQ Script Hub
 // @namespace    https://github.com/Nemesise6/AMQ-Script
-// @version      1.0.5
+// @version      1.0.6
 // @description  Browse, filter and install AMQ userscripts and userstyles from inside the game, and request new ones. Open it from the gear menu: "Script Hub".
 // @author       Nemesise
 // @match        https://animemusicquiz.com/*
@@ -31,14 +31,14 @@
     const DATA_URL = `https://raw.githubusercontent.com/${HUB_REPO}/${HUB_BRANCH}/${DATA_PATH}`;
     const REQUEST_LABEL = "script-request";
     const CACHE_HOURS = 1;
-    const VERSION = "1.0.5";
+    const VERSION = "1.0.6";
 
     const W = typeof unsafeWindow !== "undefined" ? unsafeWindow : window;
     if (document.getElementById("loginPage")) return;
 
     const STATUS = {
         working: { label: "Working", order: 0, tip: "Tested in game with the current AMQ: works" },
-        active: { label: "Active", order: 1, tip: "Not tested yet: works as far as we know (check the last update date)" },
+        active: { label: "Untested", order: 1, tip: "Not tested yet: works as far as we know (check the last update date)" },
         outdated: { label: "Not updated", order: 2, tip: "Works, but some parts look or behave differently since AMQ changed (see the note)" },
         deprecated: { label: "Deprecated", order: 3, tip: "Replaced or abandoned: prefer its replacement" },
         broken: { label: "Broken", order: 4, tip: "Tested with the current AMQ: does not work" },
@@ -127,7 +127,7 @@
         return 0;
     }
 
-    // unknown or retired states (the old "stale") are shown as Active
+    // unknown or retired states (the old "stale") are shown as Untested
     function normalize(d) {
         if (d && Array.isArray(d.scripts)) d.scripts.forEach((s) => { if (!STATUS[s.status]) s.status = "active"; });
         return d;

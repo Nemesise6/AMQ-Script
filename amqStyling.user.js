@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AMQ Styling
 // @namespace    http://tampermonkey.net/
-// @version      1.0.2
+// @version      1.0.3
 // @description  make amq look decent :thumbsup: (modified: draggable modals, play buttons from Mxyuki's AMQ PlayButton Change)
 // @author       MintyDude, Nemesise
 // @match        https://animemusicquiz.com/*
@@ -376,20 +376,17 @@ function scriptsLoaded() {
             padding-top: 1px;
         }
 
-        .qpAvatarStatusOuterContainer {
-            height: 30%;
-            bottom: 0;
+        /* List status + score at the end of the answer bubble (AMQ position), easier to read */
+        .qpAvatarStatusInnerContainer {
+            opacity: 1;
         }
 
         .qpAvatarStatusBar {
             opacity: 1;
-            left: 0;
         }
 
         .qpAvatarStatus {
-            color: #d9d9d9;
-            bottom: -3px;
-            right: 81px;
+            color: #ffffff;
         }
 
         .qpAvatarStatusBar.completed, .qpAvatarStatusBar.looted {
@@ -1359,13 +1356,6 @@ function scriptsLoaded() {
             display: none;
         }
 
-        .qpAvatarContainer:hover .qpAvatarStatusScore {
-            opacity: 0;
-        }
-
-        .qpAvatarContainer:hover .qpAvatarStatusType {
-            opacity: 1;
-        }
         #mpRankedDescriptionButton, #mpRankedTimer {
             background: transparent;
         }
@@ -1806,11 +1796,6 @@ function scriptsLoaded() {
     });
     quizReadyListener.bindListener();
 
-    let resultListener = new Listener("player answers", (data) => {
-        organiseAvatars();
-    });
-    resultListener.bindListener();
-
     let useAvatarListener = new Listener("use avatar", (data) => {
         let inputBoxCharacter = document.getElementsByClassName("inputBoxCharacter")[0];
         let avatar = data.currentAvatar.avatar;
@@ -1945,15 +1930,6 @@ function ticketObserverCallback() {
     } else {
         document.getElementById("swTicketOneRollContainer").classList.remove("moveOut");
         document.getElementById("swTicketTenRollContainer").classList.remove("moveOut");
-    }
-}
-
-function organiseAvatars() {
-    let avatarStatuses = document.getElementsByClassName("qpAvatarStatusOuterContainer");
-
-    for(let i = 0; i < avatarStatuses.length; i++) {
-        if(avatarStatuses[i].parentElement.parentElement.getElementsByClassName("qpAvatarImageContainer").length > 0)
-            avatarStatuses[i].parentElement.parentElement.getElementsByClassName("qpAvatarImageContainer")[0].appendChild(avatarStatuses[i]);
     }
 }
 
