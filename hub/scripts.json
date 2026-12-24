@@ -1160,17 +1160,17 @@
     },
     {
       "id": "kempanator-amqNotificationSounds",
+      "essential": true,
       "name": "AMQ Notification Sounds",
       "author": "kempanator",
       "repo": "kempanator/amq-scripts",
       "category": "audio",
-      "status": "active",
+      "status": "working",
       "version": "2.10",
       "updated": "2026-12-21",
       "description": "Adds notification sounds",
       "install": "https://github.com/kempanator/amq-scripts/raw/main/amqNotificationSounds.user.js",
-      "source": "https://github.com/kempanator/amq-scripts/blob/main/amqNotificationSounds.user.js",
-      "essential": true
+      "source": "https://github.com/kempanator/amq-scripts/blob/main/amqNotificationSounds.user.js"
     },
     {
       "id": "amq-script-project-amqNotificationSounds",
