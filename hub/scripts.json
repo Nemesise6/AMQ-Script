@@ -371,7 +371,7 @@
       "author": "Mxyuki",
       "repo": "Mxyuki/AMQ-Scripts",
       "category": "br",
-      "status": "active",
+      "status": "working",
       "version": "1.8.7",
       "updated": "2024-10-17",
       "description": "Upgrade Battle Royal QOL",
@@ -535,7 +535,7 @@
       "status": "active",
       "version": "0.8",
       "updated": "2024-10-17",
-      "description": "Auto Farm for AMQ. Answer and it will send it in the chatm everyone with the script will have it writen automaticaly.",
+      "description": "Adds a window allowing you to choose whether you want to share or automatically accept answers from other players to farm EXP together.\n\nYou can also customize the chat answer prefix to match other existing co-op farming scripts.",
       "note": "Shares answers through chat. Never use it in ranked. Mega Commands' /coop does the same.",
       "tags": [
         "co-op"
@@ -2133,7 +2133,7 @@
       "author": "MTAI",
       "repo": null,
       "category": "ui",
-      "status": "active",
+      "status": "working",
       "version": null,
       "updated": "2026-12-12",
       "description": "Restyles the AMQ interface after the Umamusume game UI.",
