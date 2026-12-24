@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "categories": [
     {
       "id": "gameplay",
@@ -1785,7 +1785,7 @@
     },
     {
       "id": "Nemesise6-amqStyling",
-      "name": "AMQ Styling",
+      "name": "AMQ Styling (Modified)",
       "author": "MintyDude, Nemesise",
       "repo": "Nemesise6/AMQ-Script",
       "category": "ui",
@@ -1793,16 +1793,16 @@
       "version": "1.0.3",
       "updated": "2026-12-23",
       "description": "MintyDude's AMQ Styling with extras: draggable windows that stay on screen, Solo / Multi / Custom / Jam / Nexus play buttons, flat like / dislike / report buttons, accent color picker (Settings › Graphics), room images clipped to their card, Ensemble S/A Info box kept visible.",
+      "conflicts": [
+        "mintydudeosu-amqStyling"
+      ],
+      "conflictNote": "two versions of the same script: install only one",
       "tags": [
         "styling",
         "theme"
       ],
       "install": "https://github.com/Nemesise6/AMQ-Script/raw/main/amqStyling.user.js",
-      "source": "https://github.com/Nemesise6/AMQ-Script/blob/main/amqStyling.user.js",
-      "conflicts": [
-        "mintydudeosu-amqStyling"
-      ],
-      "conflictNote": "two versions of the same script: install only one"
+      "source": "https://github.com/Nemesise6/AMQ-Script/blob/main/amqStyling.user.js"
     },
     {
       "id": "Minps-amq-suisei-theme",
