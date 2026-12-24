@@ -17,6 +17,7 @@ A catalog of [Anime Music Quiz](https://animemusicquiz.com/) userscripts and use
   - **Deprecated**: replaced or abandoned (the replacement is linked)
   - **Broken**: tested with the current AMQ, does not work
 - **Essential** scripts marked with a star, recommended to every player.
+- **New** badge on scripts added to the catalog in the last 30 days, with a *New only* filter and a *recently added* sort.
 - **Userstyles** (CSS themes) marked as such: install them with [Stylus](https://add0n.com/stylus.html).
 - Search, filters (category, author, state, type, repository) and sorting.
 - One-click **Install**, source and repository links.
@@ -41,6 +42,7 @@ Everything lives in [`scripts.json`](scripts.json): `categories`, `repos` and `s
   "status": "active",
   "version": "0.188",
   "updated": "2026-12-19",
+  "added": "2026-12-24",
   "description": "Lots of chat commands...",
   "note": "optional warning or alternative",
   "replacedBy": "optional id of the replacement",
@@ -49,6 +51,8 @@ Everything lives in [`scripts.json`](scripts.json): `categories`, `repos` and `s
   "source": "https://github.com/kempanator/amq-scripts/blob/main/amqMegaCommands.user.js"
 }
 ```
+
+`added` is the day the entry joined the catalog (the Admin tab fills it in). Entries without it are older than the field and are never shown as New.
 
 Pull requests editing `scripts.json` are welcome too. The maintainer edits it from the hub's Admin tab.
 

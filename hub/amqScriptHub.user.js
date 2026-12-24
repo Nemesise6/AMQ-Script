@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AMQ Script Hub
 // @namespace    https://github.com/Nemesise6/AMQ-Script
-// @version      1.0.7
+// @version      1.0.8
 // @description  Browse, filter and install AMQ userscripts and userstyles from inside the game, and request new ones. Open it from the gear menu: "Script Hub".
 // @author       Nemesise
 // @match        https://animemusicquiz.com/*
@@ -31,7 +31,7 @@
     const DATA_URL = `https://raw.githubusercontent.com/${HUB_REPO}/${HUB_BRANCH}/${DATA_PATH}`;
     const REQUEST_LABEL = "script-request";
     const CACHE_HOURS = 1;
-    const VERSION = "1.0.7";
+    const VERSION = "1.0.8";
 
     const W = typeof unsafeWindow !== "undefined" ? unsafeWindow : window;
     if (document.getElementById("loginPage")) return;
@@ -56,7 +56,7 @@
         loading: false,
         error: "",
         tab: "scripts",
-        filter: { q: "", cat: "", author: "", status: "", repo: "", type: "", hideOld: false, installed: false, essential: false, sort: "essential" },
+        filter: { q: "", cat: "", author: "", status: "", repo: "", type: "", hideOld: false, installed: false, essential: false, fresh: false, sort: "essential" },
         open: new Set(),
         installed: new Map(), // lowercased name -> version
         admin: !!GM_getValue("hub-admin", false),
@@ -352,7 +352,10 @@
     }
 
     // ---------- Scripts tab ----------
-    const EMPTY_FILTER = { q: "", cat: "", author: "", status: "", repo: "", type: "", hideOld: false, installed: false, essential: false };
+    const EMPTY_FILTER = { q: "", cat: "", author: "", status: "", repo: "", type: "", hideOld: false, installed: false, essential: false, fresh: false };
+    // "New" = added to the catalog in the last NEW_DAYS days (entries without an added date are older than the field)
+    const NEW_DAYS = 30;
+    const isNew = (s) => !!s.added && (Date.now() - Date.parse(s.added)) / 86400000 <= NEW_DAYS;
     const TYPES = { script: "Userscript", style: "Userstyle" };
     const typeOf = (s) => (s.type === "style" ? "style" : "script");
 
@@ -368,6 +371,7 @@
             if (f.hideOld && (s.status === "deprecated" || s.status === "broken")) return false;
             if (f.installed && installedVersion(s) === null) return false;
             if (f.essential && !s.essential) return false;
+            if (f.fresh && !isNew(s)) return false;
             if (q) {
                 const hay = [s.name, s.author, s.description, s.note, s.repo, catName(s.category), TYPES[typeOf(s)], ...(s.tags || [])].join(" ").toLowerCase();
                 if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
@@ -382,6 +386,7 @@
             author: (a, b) => (authorsOf(a)[0] || "").localeCompare(authorsOf(b)[0] || "") || name(a, b),
             status: (a, b) => STATUS[a.status].order - STATUS[b.status].order || name(a, b),
             category: (a, b) => catName(a.category).localeCompare(catName(b.category)) || name(a, b),
+            added: (a, b) => String(b.added || "").localeCompare(String(a.added || "")) || name(a, b),
         };
         return list.sort(by[f.sort] || by.essential);
     }
@@ -396,7 +401,7 @@
         const authors = [...new Set(d.scripts.flatMap(authorsOf))].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
         const list = filteredScripts();
         const count = (pred) => d.scripts.filter(pred).length;
-        const sorts = [["essential", "Sort: essentials first"], ["name", "Sort: name"], ["updated", "Sort: last update"], ["author", "Sort: author"], ["category", "Sort: category"], ["status", "Sort: state"]];
+        const sorts = [["essential", "Sort: essentials first"], ["name", "Sort: name"], ["added", "Sort: recently added"], ["updated", "Sort: last update"], ["author", "Sort: author"], ["category", "Sort: category"], ["status", "Sort: state"]];
         return `
             <div class="shFilters">
                 <input type="text" class="form-control shSearch" id="shQ" placeholder="Search name, author, description, tag..." value="${esc(f.q)}" data-f="q">
@@ -409,6 +414,7 @@
             </div>
             <div class="shToolbar">
                 <label class="shCheck"><input type="checkbox" data-f="essential"${f.essential ? " checked" : ""}> <i class="fa fa-star shStar" aria-hidden="true"></i> Essentials only</label>
+                <label class="shCheck" title="Added to the catalog in the last ${NEW_DAYS} days"><input type="checkbox" data-f="fresh"${f.fresh ? " checked" : ""}> <span class="shBadge shNew">New</span> only (${count(isNew)})</label>
                 <label class="shCheck"><input type="checkbox" data-f="hideOld"${f.hideOld ? " checked" : ""}> Hide deprecated &amp; broken</label>
                 <label class="shCheck" title="Only scripts that registered in AMQ's Installed Userscripts window can be detected"><input type="checkbox" data-f="installed"${f.installed ? " checked" : ""}> Installed only</label>
                 <span class="shCount">${list.length} / ${d.scripts.length} entries</span>
@@ -478,6 +484,7 @@
         const states = Object.entries(STATUS).map(([k, v]) => row(`<span class="shBadge st-${k}">${esc(v.label)}</span>`, esc(v.tip))).join("");
         const marks = [
             row(`<i class="fa fa-star shStar" aria-hidden="true"></i>`, "Essential: recommended to every player"),
+            row(`<span class="shBadge shNew">New</span>`, `Added to the catalog in the last ${NEW_DAYS} days`),
             row(`<span class="shBadge shStyle">Userstyle</span>`, "CSS theme: install it with the Stylus extension, not Tampermonkey"),
             row(`<span class="shBadge shInstalled">Installed</span>`, "Found in AMQ's Installed Userscripts window (only scripts that register there can be detected)"),
             row(`<span class="shBadge shUpdate">Update available</span>`, "Your installed version is older than the one in the catalog"),
@@ -512,6 +519,7 @@
                     ${s.essential ? `<i class="fa fa-star shStar" title="Essential" aria-hidden="true"></i>` : ""}
                     <span class="shName">${esc(s.name)}</span>
                     ${s.version ? `<span class="shVer">v${esc(s.version)}</span>` : ""}
+                    ${isNew(s) ? `<span class="shBadge shNew" title="Added to the catalog on ${esc(s.added)}">New</span>` : ""}
                     ${style ? `<span class="shBadge shStyle" title="CSS theme: install it with the Stylus extension">Userstyle</span>` : ""}
                     <span class="shBadge st-${esc(s.status)}" title="${esc(STATUS[s.status]?.tip || "")}">${esc(STATUS[s.status]?.label || s.status)}</span>
                     ${instBadge}
@@ -875,6 +883,9 @@
             install: e.install.trim() || null,
             source: e.source.trim() || null,
         };
+        const before = e._new ? null : d.scripts.find((s) => s.id === e.id);
+        const added = before ? before.added : today();
+        if (added) entry.added = added;
         const i = d.scripts.findIndex((s) => s.id === entry.id);
         if (i >= 0 && !e._new) d.scripts[i] = entry;
         else {
@@ -1230,6 +1241,7 @@
             .shChip i { margin-left: 4px; opacity: 0.7; }
             .shChip i:hover { opacity: 1; }
             .shChipAdd { width: auto; min-width: 180px; }
+            .shBadge.shNew { background-color: rgba(64, 196, 180, 0.28); color: #86e3d6; }
             .shBadge.shStyle { background-color: rgba(171, 110, 230, 0.3); color: #d2aef5; }
             .shEssential { margin-top: 8px; }
             .shFoot { margin-top: 10px; opacity: 0.7; font-size: 12px; text-align: center; }
