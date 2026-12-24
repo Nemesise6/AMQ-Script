@@ -1436,7 +1436,7 @@
       "repo": "Nemesise6/AMQ-Script",
       "category": "ui",
       "status": "working",
-      "version": "1.0.9",
+      "version": "1.0.10",
       "updated": "2026-12-23",
       "description": "This hub: browse, filter and install AMQ userscripts and userstyles from inside the game, and request new ones.",
       "install": "https://github.com/Nemesise6/AMQ-Script/raw/main/hub/amqScriptHub.user.js",

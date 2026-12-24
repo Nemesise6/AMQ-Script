@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AMQ Script Hub
 // @namespace    https://github.com/Nemesise6/AMQ-Script
-// @version      1.0.9
+// @version      1.0.10
 // @description  Browse, filter and install AMQ userscripts and userstyles from inside the game, and request new ones. Open it from the gear menu: "Script Hub".
 // @author       Nemesise
 // @match        https://animemusicquiz.com/*
@@ -31,7 +31,7 @@
     const DATA_URL = `https://raw.githubusercontent.com/${HUB_REPO}/${HUB_BRANCH}/${DATA_PATH}`;
     const REQUEST_LABEL = "script-request";
     const CACHE_HOURS = 1;
-    const VERSION = "1.0.9";
+    const VERSION = "1.0.10";
 
     const W = typeof unsafeWindow !== "undefined" ? unsafeWindow : window;
     if (document.getElementById("loginPage")) return;
@@ -156,6 +156,12 @@
             if (!Array.isArray(d.scripts)) throw new Error("Invalid catalog");
             S.data = normalize(d);
             GM_setValue("hub-cache", { at: Date.now(), data: d });
+            // an open draft is rebuilt on the fresh catalog, so it never shows (or publishes) an old copy
+            if (S.draft) {
+                const ops = S.draft.ops || {};
+                S.draft.data = normalize(Object.keys(ops).length ? applyOps(d, ops) : JSON.parse(JSON.stringify(d)));
+                GM_setValue("hub-draft", S.draft);
+            }
         } catch (e) {
             S.error = `Could not load the catalog: ${e.message}`;
             if (cache) S.data = normalize(cache.data);
@@ -972,6 +978,7 @@
 
     // Applies the draft's operations onto the latest catalog on GitHub, so changes made elsewhere
     // (another PC, a commit, a pull request) are kept. Drafts without operations replace the file.
+    const CATALOG_ONLY = ["regName", "noVersion", "added"];
     function applyOps(remote, ops) {
         const out = JSON.parse(JSON.stringify(remote));
         for (const [key, value] of Object.entries(ops)) {
@@ -979,8 +986,12 @@
             const list = key[0] === "s" ? out.scripts : out.repos;
             const i = list.findIndex((x) => x.id === id);
             if (value === null) { if (i >= 0) list.splice(i, 1); }
-            else if (i >= 0) list[i] = value;
-            else list.push(value);
+            else if (i >= 0) {
+                // fields the editor doesn't manage (detection hints, added date) come from the latest catalog
+                const merged = { ...value };
+                for (const k of CATALOG_ONLY) if (!(k in value) && list[i][k] !== undefined) merged[k] = list[i][k];
+                list[i] = merged;
+            } else list.push(value);
         }
         const ids = new Set(out.scripts.map((s) => s.id));
         out.scripts.forEach((s) => {
