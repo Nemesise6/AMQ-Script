@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AMQ Script Hub
 // @namespace    https://github.com/Nemesise6/AMQ-Script
-// @version      1.0.8
+// @version      1.0.9
 // @description  Browse, filter and install AMQ userscripts and userstyles from inside the game, and request new ones. Open it from the gear menu: "Script Hub".
 // @author       Nemesise
 // @match        https://animemusicquiz.com/*
@@ -31,7 +31,7 @@
     const DATA_URL = `https://raw.githubusercontent.com/${HUB_REPO}/${HUB_BRANCH}/${DATA_PATH}`;
     const REQUEST_LABEL = "script-request";
     const CACHE_HOURS = 1;
-    const VERSION = "1.0.8";
+    const VERSION = "1.0.9";
 
     const W = typeof unsafeWindow !== "undefined" ? unsafeWindow : window;
     if (document.getElementById("loginPage")) return;
@@ -60,6 +60,7 @@
         open: new Set(),
         installed: new Map(), // lowercased name -> version
         admin: !!GM_getValue("hub-admin", false),
+        mine: new Set(GM_getValue("hub-mine", [])), // scripts the player marked as installed (most scripts can't be detected)
         draft: GM_getValue("hub-draft", null), // { data, changes: [], acceptedIssues: [] }
         requests: null,
         editing: null, // entry being edited in admin
@@ -164,10 +165,13 @@
     }
 
     // Scripts that registered in the shared "Installed Userscripts" window (joske2865 common/amqScriptInfo.js)
+    // registered names often drop the "AMQ" prefix ("Chat Plus" for "AMQ Chat Plus"): compare without it
+    const regKey = (n) => String(n || "").toLowerCase().replace(/^\s*amq\b/, "").replace(/[^a-z0-9]+/g, "");
+    const keyOf = (s) => regKey(s.regName || s.name);
     function readInstalled() {
         S.installed.clear();
         const add = (it) => {
-            const k = it.name.toLowerCase();
+            const k = regKey(it.name);
             if (!S.installed.has(k)) S.installed.set(k, []);
             S.installed.get(k).push(it);
         };
@@ -181,14 +185,15 @@
                 link: h.querySelector(".link")?.getAttribute("href") || "",
             });
         });
-        if (!S.installed.has("amq script hub")) add({ name: "AMQ Script Hub", author: "Nemesise", version: VERSION, link: `https://github.com/${HUB_REPO}` });
+        if (!S.installed.has(regKey("AMQ Script Hub"))) add({ name: "AMQ Script Hub", author: "Nemesise", version: VERSION, link: `https://github.com/${HUB_REPO}` });
     }
     const normLink = (u) => rawUrl(String(u || "")).toLowerCase().replace(/[?#].*$/, "");
     const normAuthor = (a) => String(a || "").toLowerCase().replace(/\s+/g, " ").trim();
     function installedVersion(s) {
-        const found = S.installed.get(s.name.toLowerCase());
+        if (typeOf(s) !== "script") return null;
+        const found = S.installed.get(keyOf(s));
         if (!found) return null;
-        const twins = data().scripts.filter((x) => x.name.toLowerCase() === s.name.toLowerCase());
+        const twins = data().scripts.filter((x) => typeOf(x) === "script" && keyOf(x) === keyOf(s));
         if (twins.length === 1 && found.length === 1) return found[0].version || "";
         // several catalog entries (or registrations) share this name: only claim a match we can prove
         const linkOf = (x) => [x.install, x.source, x.repo && `https://github.com/${x.repo}`].filter(Boolean).map(normLink);
@@ -196,10 +201,17 @@
             const l = normLink(it.link);
             const byLink = l ? twins.filter((x) => linkOf(x).some((u) => u === l || (x.repo && l.includes(`/${x.repo.toLowerCase()}/`)))) : [];
             if (byLink.length === 1) { if (byLink[0].id === s.id) return it.version || ""; continue; }
-            const byAuthor = twins.filter((x) => normAuthor(x.author) === normAuthor(it.author));
+            const byAuthor = twins.filter((x) => normAuthor(x.author) === normAuthor(it.author) || authorsOf(x).map(normAuthor).join(", ") === normAuthor(it.author));
             if (byAuthor.length === 1 && byAuthor[0].id === s.id) return it.version || "";
         }
         return null;
+    }
+
+    // detected in Installed Userscripts, or marked by the player
+    const isInstalled = (s) => installedVersion(s) !== null || S.mine.has(s.id);
+    function toggleMine(id) {
+        if (S.mine.has(id)) S.mine.delete(id); else S.mine.add(id);
+        GM_setValue("hub-mine", [...S.mine]);
     }
 
     // ---------- UI shell ----------
@@ -369,7 +381,7 @@
             if (f.type && typeOf(s) !== f.type) return false;
             if (f.author && !authorsOf(s).includes(f.author)) return false;
             if (f.hideOld && (s.status === "deprecated" || s.status === "broken")) return false;
-            if (f.installed && installedVersion(s) === null) return false;
+            if (f.installed && !isInstalled(s)) return false;
             if (f.essential && !s.essential) return false;
             if (f.fresh && !isNew(s)) return false;
             if (q) {
@@ -416,7 +428,7 @@
                 <label class="shCheck"><input type="checkbox" data-f="essential"${f.essential ? " checked" : ""}> <i class="fa fa-star shStar" aria-hidden="true"></i> Essentials only</label>
                 <label class="shCheck" title="Added to the catalog in the last ${NEW_DAYS} days"><input type="checkbox" data-f="fresh"${f.fresh ? " checked" : ""}> <span class="shBadge shNew">New</span> only (${count(isNew)})</label>
                 <label class="shCheck"><input type="checkbox" data-f="hideOld"${f.hideOld ? " checked" : ""}> Hide deprecated &amp; broken</label>
-                <label class="shCheck" title="Only scripts that registered in AMQ's Installed Userscripts window can be detected"><input type="checkbox" data-f="installed"${f.installed ? " checked" : ""}> Installed only</label>
+                <label class="shCheck" title="Detected in AMQ's Installed Userscripts window, or marked by you (Mark as installed)"><input type="checkbox" data-f="installed"${f.installed ? " checked" : ""}> Installed only</label>
                 <span class="shCount">${list.length} / ${d.scripts.length} entries</span>
                 ${hasFilter() ? `<button class="btn btn-default btn-sm" data-act="clear">Clear filters</button>` : ""}
                 <button class="btn btn-default btn-sm${S.legend ? " active" : ""}" data-act="legend" title="What the states and markers mean"><i class="fa fa-question-circle" aria-hidden="true"></i> Legend</button>
@@ -449,7 +461,7 @@
         return (s.conflicts || []).includes(other.id) ? s.conflictNote : other.conflictNote;
     }
     function linkTo(x) {
-        const inst = typeOf(x) === "script" && installedVersion(x) !== null;
+        const inst = isInstalled(x);
         return `<a class="clickAble" data-act="goto" data-id="${esc(x.id)}">${esc(x.name)}</a> <span class="shMuted">(${esc(x.author)})</span>${inst ? ` <span class="shBadge shInstalled">Installed</span>` : ""}`;
     }
     function renderLinks(s) {
@@ -457,7 +469,7 @@
         const needs = (s.needs || []).map(scriptById).filter(Boolean);
         if (needs.length) html += `<p class="shNeeds"><i class="fa fa-link" aria-hidden="true"></i> Needs: ${needs.map(linkTo).join(", ")}</p>`;
         for (const c of conflictsOf(s)) {
-            const both = typeOf(s) === "script" && installedVersion(s) !== null && installedVersion(c) !== null;
+            const both = isInstalled(s) && isInstalled(c);
             const why = conflictNote(s, c);
             html += `<p class="shConflict${both ? " shBoth" : ""}"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Conflicts with ${linkTo(c)}${why ? `: ${esc(why)}` : ""}${both ? " <b>You have both installed.</b>" : ""}</p>`;
         }
@@ -486,7 +498,7 @@
             row(`<i class="fa fa-star shStar" aria-hidden="true"></i>`, "Essential: recommended to every player"),
             row(`<span class="shBadge shNew">New</span>`, `Added to the catalog in the last ${NEW_DAYS} days`),
             row(`<span class="shBadge shStyle">Userstyle</span>`, "CSS theme: install it with the Stylus extension, not Tampermonkey"),
-            row(`<span class="shBadge shInstalled">Installed</span>`, "Found in AMQ's Installed Userscripts window (only scripts that register there can be detected)"),
+            row(`<span class="shBadge shInstalled">Installed</span>`, "Found in AMQ's Installed Userscripts window, or marked by you with Mark as installed (most scripts can't be detected)"),
             row(`<span class="shBadge shUpdate">Update available</span>`, "Your installed version is older than the one in the catalog"),
             row(`<span class="shNeeds"><i class="fa fa-link" aria-hidden="true"></i> Needs</span>`, "Does not work without the linked script"),
             row(`<span class="shConflict"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Conflicts</span>`, "Do not use it together with the linked script"),
@@ -499,10 +511,12 @@
     function renderScript(s) {
         const open = S.open.has(s.id);
         const style = typeOf(s) === "style";
-        const inst = style ? null : installedVersion(s);
-        let instBadge = "";
+        const inst = installedVersion(s);
+        const mine = inst === null && S.mine.has(s.id);
+        let instBadge = mine ? `<span class="shBadge shInstalled" title="Marked as installed by you">Installed</span>` : "";
         if (inst !== null) {
-            const outdated = inst && s.version && compareVersions(inst, s.version) < 0;
+            // noVersion: the script registers a fixed old number, so its version can't be compared
+            const outdated = !s.noVersion && /^\d/.test(inst) && s.version && compareVersions(inst, s.version) < 0;
             instBadge = outdated
                 ? `<span class="shBadge shUpdate" title="Installed v${esc(inst)}, latest v${esc(s.version)}">Update available</span>`
                 : `<span class="shBadge shInstalled" title="Detected in Installed Userscripts">Installed</span>`;
@@ -538,6 +552,7 @@
                         ${install ? `<a class="btn btn-primary btn-sm" href="${esc(install)}" target="_blank" rel="noopener noreferrer"><i class="fa fa-download" aria-hidden="true"></i> ${style ? "Install with Stylus" : "Install"}</a>` : (discordOnly ? "" : `<span class="shMuted">No public install link</span>`)}
                         ${source ? `<a class="btn ${discordOnly ? "btn-primary" : "btn-default"} btn-sm" href="${esc(source)}" target="_blank" rel="noopener noreferrer">${sourceLabel(source)}</a>` : ""}
                         ${repo ? `<a class="btn btn-default btn-sm" href="${esc(repo)}" target="_blank" rel="noopener noreferrer">Repository</a>` : ""}
+                        ${inst === null ? `<button class="btn btn-default btn-sm" data-act="mine" data-id="${esc(s.id)}" title="Most scripts can't be detected: mark the ones you have so Installed only and the conflict warnings know about them">${mine ? "Unmark installed" : "Mark as installed"}</button>` : ""}
                         ${install ? `<button class="btn btn-default btn-sm" data-act="copy" data-url="${esc(install)}">Copy link</button>` : ""}
                         ${install || source ? `<button class="btn btn-default btn-sm" data-act="share" data-id="${esc(s.id)}" title="Write this script and its link in the AMQ chat (you press Enter)"><i class="fa fa-share" aria-hidden="true"></i> Share in chat</button>` : ""}
                         ${S.admin ? `<button class="btn btn-default btn-sm shAdminBtn" data-act="edit" data-id="${esc(s.id)}"><i class="fa fa-pencil" aria-hidden="true"></i> Edit</button>` : ""}
@@ -886,6 +901,9 @@
         const before = e._new ? null : d.scripts.find((s) => s.id === e.id);
         const added = before ? before.added : today();
         if (added) entry.added = added;
+        // detection hints edited in scripts.json only: keep them
+        if (before?.regName) entry.regName = before.regName;
+        if (before?.noVersion) entry.noVersion = true;
         const i = d.scripts.findIndex((s) => s.id === entry.id);
         if (i >= 0 && !e._new) d.scripts[i] = entry;
         else {
@@ -1027,6 +1045,7 @@
                 case "legend": S.legend = !S.legend; break;
                 case "reload": await loadData(true); break;
                 case "repo-scripts": Object.assign(S.filter, EMPTY_FILTER, { repo: el.dataset.repo }); S.tab = "scripts"; break;
+                case "mine": toggleMine(el.dataset.id); break;
                 case "copy": GM_setClipboard(el.dataset.url, "text"); el.textContent = "Copied"; return;
                 case "share": {
                     const s = scriptById(el.dataset.id);

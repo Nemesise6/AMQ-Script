@@ -21,7 +21,7 @@ A catalog of [Anime Music Quiz](https://animemusicquiz.com/) userscripts and use
 - **Userstyles** (CSS themes) marked as such: install them with [Stylus](https://add0n.com/stylus.html).
 - Search, filters (category, author, state, type, repository) and sorting.
 - One-click **Install**, source and repository links.
-- **Installed** / **Update available** badges for scripts that register in AMQ's "Installed Userscripts" window.
+- **Installed** / **Update available** badges for scripts that register in AMQ's "Installed Userscripts" window. Most scripts don't register there: use **Mark as installed** on the ones you have, so *Installed only* and the conflict warnings know about them.
 - A **Request a script** form that opens a pre-filled issue here.
 
 ## Suggest a script
@@ -51,6 +51,8 @@ Everything lives in [`scripts.json`](scripts.json): `categories`, `repos` and `s
   "source": "https://github.com/kempanator/amq-scripts/blob/main/amqMegaCommands.user.js"
 }
 ```
+
+`regName` is the name a script registers in Installed Userscripts when it differs from `name` (the "AMQ" prefix is ignored anyway), and `noVersion: true` marks scripts that register a fixed old version number, so no update is claimed from it.
 
 `added` is the day the entry joined the catalog (the Admin tab fills it in). Entries without it are older than the field and are never shown as New.
 

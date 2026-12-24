@@ -1258,7 +1258,8 @@
       "updated": "2024-09-28",
       "description": "Makes you able to see how quickly people answered and the difference between the first player and everyone else, sends the result on chat at the end of a round and sends some stats at the end of the game",
       "install": "https://github.com/4Lajf/amq-scripts/raw/main/amqAnswerTimeDifference.user.js",
-      "source": "https://github.com/4Lajf/amq-scripts/blob/main/amqAnswerTimeDifference.user.js"
+      "source": "https://github.com/4Lajf/amq-scripts/blob/main/amqAnswerTimeDifference.user.js",
+      "noVersion": true
     },
     {
       "id": "amq-script-project-amqPlayerAnswerTimeDisplay",
@@ -1343,7 +1344,8 @@
       "updated": "2024-11-17",
       "description": "Track which days you played ranked games, and your score for that day. Access the data in the AMQ settings menu, under \"Ranked Tracker\".",
       "install": "https://github.com/Einlar/AMQScripts/raw/main/amqRankedTracker.user.js",
-      "source": "https://github.com/Einlar/AMQScripts/blob/main/amqRankedTracker.user.js"
+      "source": "https://github.com/Einlar/AMQScripts/blob/main/amqRankedTracker.user.js",
+      "noVersion": true
     },
     {
       "id": "amq-script-project-amqReplay",
@@ -1434,7 +1436,7 @@
       "repo": "Nemesise6/AMQ-Script",
       "category": "ui",
       "status": "working",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "updated": "2026-12-23",
       "description": "This hub: browse, filter and install AMQ userscripts and userstyles from inside the game, and request new ones.",
       "install": "https://github.com/Nemesise6/AMQ-Script/raw/main/hub/amqScriptHub.user.js",
@@ -1641,7 +1643,8 @@
       "conflicts": [
         "amq-script-project-amqSongArtistMode"
       ],
-      "conflictNote": "Both add their own Song and Artist boxes: with both installed the boxes break (they show \"Anime Name\")."
+      "conflictNote": "Both add their own Song and Artist boxes: with both installed the boxes break (they show \"Anime Name\").",
+      "regName": "AMQ Better Song Artist Mode"
     },
     {
       "id": "amq-script-project-amqSongArtistMode",
@@ -1802,7 +1805,8 @@
         "theme"
       ],
       "install": "https://github.com/Nemesise6/AMQ-Script/raw/main/amqStyling.user.js",
-      "source": "https://github.com/Nemesise6/AMQ-Script/blob/main/amqStyling.user.js"
+      "source": "https://github.com/Nemesise6/AMQ-Script/blob/main/amqStyling.user.js",
+      "regName": "AMQ Styling"
     },
     {
       "id": "Minps-amq-suisei-theme",
@@ -1949,7 +1953,8 @@
         "shortcuts"
       ],
       "install": "https://github.com/Einlar/AMQScripts/raw/main/amqVivaceShortcuts.user.js",
-      "source": "https://github.com/Einlar/AMQScripts/blob/main/amqVivaceShortcuts.user.js"
+      "source": "https://github.com/Einlar/AMQScripts/blob/main/amqVivaceShortcuts.user.js",
+      "noVersion": true
     },
     {
       "id": "denerou-amqdle-button-hider",
@@ -2073,7 +2078,8 @@
       "updated": "2026-11-26",
       "description": "Utilities for the hot potato gamemode. Alt+click on an avatar to pass the potato to them.",
       "install": "https://github.com/Einlar/AMQScripts/raw/main/hotPotato.user.js",
-      "source": "https://github.com/Einlar/AMQScripts/blob/main/hotPotato.user.js"
+      "source": "https://github.com/Einlar/AMQScripts/blob/main/hotPotato.user.js",
+      "noVersion": true
     },
     {
       "id": "LeoCx1000-NandoDemo",
