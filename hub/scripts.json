@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-23",
   "categories": [
     {
       "id": "gameplay",
@@ -231,7 +231,7 @@
       "status": "working",
       "version": "0.59",
       "updated": "2026-07-23",
-      "description": "Adds windows with live answer stats: who answered what, answer speed, history and comparisons. Great in ranked.",
+      "description": "Adds a window to display quiz answer stats",
       "install": "https://github.com/kempanator/amq-scripts/raw/main/amqAnswerStats.user.js",
       "source": "https://github.com/kempanator/amq-scripts/blob/main/amqAnswerStats.user.js",
       "essential": true
@@ -258,7 +258,7 @@
       "status": "active",
       "version": "0.9",
       "updated": "2024-09-28",
-      "description": "Sets you ready automatically in the lobby, even after settings change. Toggle with Alt+R.",
+      "description": "It changes your state to ready automatically when you are in lobby. Even when settings are changed. You can unready by clicking unready button manually. Toggle with Alt+R.",
       "install": "https://github.com/nyamu-amq/amq_scripts/raw/master/amqAutoReady.user.js",
       "source": "https://github.com/nyamu-amq/amq_scripts/blob/master/amqAutoReady.user.js"
     },
@@ -271,7 +271,7 @@
       "status": "working",
       "version": "1.43",
       "updated": "2026-11-27",
-      "description": "Reorders the answer dropdown: titles that start with what you typed first, then titles that contain it, then titles with your words in any order. Typo-tolerant suggestions when nothing matches, special characters usable as filters. Ctrl+E toggles it.",
+      "description": "faster and better autocomplete",
       "tags": [
         "dropdown"
       ],
@@ -281,7 +281,7 @@
         "amq-script-project-amqNoDropdown"
       ],
       "conflictNote": "one improves the dropdown, the other disables it",
-      "note": "The dropdown order differs from vanilla AMQ, so shortcuts learned with the normal dropdown (Vivace! Shortcuts) may not give the same result. By default it also fills the closest match as your answer at the end of the round if nothing matched."
+      "note": "The dropdown order differs from vanilla AMQ (typing \"one\" puts One Piece titles first), so shortcuts learned with the normal dropdown (Vivace! Shortcuts) may not give the same result."
     },
     {
       "id": "Mxyuki-amqAutoSendAnswer",
@@ -371,10 +371,10 @@
       "author": "Mxyuki",
       "repo": "Mxyuki/AMQ-Scripts",
       "category": "br",
-      "status": "working",
+      "status": "active",
       "version": "1.8.7",
       "updated": "2024-10-17",
-      "description": "Upgrade Battle Royal QOL",
+      "description": "Battle Royale QoL: show names on the map, anime type and song counts from the AMQ master list, list status colors, minimap, picked list with a song tracker, team sharing and teammate positions. Alt + O opens the window.",
       "install": "https://github.com/Mxyuki/AMQ-Scripts/raw/main/amqBRPlus.user.js",
       "source": "https://github.com/Mxyuki/AMQ-Scripts/blob/main/amqBRPlus.user.js"
     },
@@ -439,7 +439,7 @@
       "status": "working",
       "version": "0.8",
       "updated": "2024-09-28",
-      "description": "Chat commands: /t /n /d /s for room settings, /spec /join /kick /host, /lb, /pause, /v, /skip...",
+      "description": "enable chat commands",
       "note": "Mega Commands covers all of this.",
       "install": "https://github.com/nyamu-amq/amq_scripts/raw/master/amqChatCommands.user.js",
       "source": "https://github.com/nyamu-amq/amq_scripts/blob/master/amqChatCommands.user.js",
@@ -535,7 +535,7 @@
       "status": "active",
       "version": "0.8",
       "updated": "2024-10-17",
-      "description": "Adds a window allowing you to choose whether you want to share or automatically accept answers from other players to farm EXP together.\n\nYou can also customize the chat answer prefix to match other existing co-op farming scripts.",
+      "description": "Auto Farm for AMQ. Answer and it will send it in the chatm everyone with the script will have it writen automaticaly.",
       "note": "Shares answers through chat. Never use it in ranked. Mega Commands' /coop does the same.",
       "tags": [
         "co-op"
@@ -907,7 +907,7 @@
       "status": "working",
       "version": "2.8",
       "updated": "2026-11-30",
-      "description": "Colors you, your friends and blocked players (custom colors for any name) in the scoreboard, leaderboard, chat names and join / spectate / leave messages, and adds an answer summary table (everyone's answers and times, sortable; friends only in Ranked, Themed, Jam and Event rooms).",
+      "description": "Apply colors to player names and add an answer summary table",
       "install": "https://github.com/kempanator/amq-scripts/raw/main/amqHighlightFriends.user.js",
       "source": "https://github.com/kempanator/amq-scripts/blob/main/amqHighlightFriends.user.js",
       "essential": true
@@ -974,7 +974,7 @@
       "status": "outdated",
       "version": "0.22",
       "updated": "2026-11-25",
-      "description": "Hotkeys: Tab to focus the answer box, Alt+Z / Alt+R for ready and skip, and more.",
+      "description": "enable hotkey functions",
       "tags": [
         "hotkeys"
       ],
@@ -985,7 +985,7 @@
         "ayyu-amqHotkeys"
       ],
       "conflictNote": "same hotkeys (Alt+Z, Alt+R...): keep one",
-      "note": "Ctrl+M (mute) uses volumeController, which AMQ renamed: it no longer works. The other keys work."
+      "note": "Ctrl+Up (start the game), Tab (switch between chat and answer box) and Shift+Enter (skip) work. Ctrl+M (mute) uses volumeController, which AMQ renamed: it no longer works."
     },
     {
       "id": "amq-script-project-amqInviteURL",
@@ -1048,7 +1048,7 @@
       "status": "working",
       "version": "0.87",
       "updated": null,
-      "description": "S/A integration for the players of an Ensemble room: when the host runs the Ensemble script (/ensemble start), you see the S/A Info box with the match percentages, the team answers while spectating, and auto-skip. You do not need Ensemble yourself. Toggle with Alt+B.",
+      "description": "Show the Song/Artist matches for the current song when playing in a S/A room with the Ensemble Song Artist script enabled. Works even while spectating! Only the host needs Ensemble. Toggle with Alt+B.",
       "note": "Experimental branch of Einlar's repository.",
       "tags": [
         "song/artist"
@@ -1065,7 +1065,7 @@
       "status": "working",
       "version": "0.188",
       "updated": "2026-12-19",
-      "description": "Lots of chat commands (/autoready, /autokey, /coop, room settings, hotkeys, alerts...). The all-in-one script.",
+      "description": "Commands for AMQ Chat",
       "tags": [
         "commands",
         "hotkeys"
@@ -1160,17 +1160,17 @@
     },
     {
       "id": "kempanator-amqNotificationSounds",
-      "essential": true,
       "name": "AMQ Notification Sounds",
       "author": "kempanator",
       "repo": "kempanator/amq-scripts",
       "category": "audio",
-      "status": "working",
+      "status": "active",
       "version": "2.10",
       "updated": "2026-12-21",
       "description": "Adds notification sounds",
       "install": "https://github.com/kempanator/amq-scripts/raw/main/amqNotificationSounds.user.js",
-      "source": "https://github.com/kempanator/amq-scripts/blob/main/amqNotificationSounds.user.js"
+      "source": "https://github.com/kempanator/amq-scripts/blob/main/amqNotificationSounds.user.js",
+      "essential": true
     },
     {
       "id": "amq-script-project-amqNotificationSounds",
@@ -1211,7 +1211,7 @@
       "status": "active",
       "version": "0.2",
       "updated": "2024-09-28",
-      "description": "Highlights the players of one score group.",
+      "description": "Makes the scoreboard highlight correct answers even when only one player got it right (AMQ normally needs more players for that).",
       "install": "https://github.com/nyamu-amq/amq_scripts/raw/master/amqOneGroupGlow.user.js",
       "source": "https://github.com/nyamu-amq/amq_scripts/blob/master/amqOneGroupGlow.user.js"
     },
@@ -1434,7 +1434,7 @@
       "repo": "Nemesise6/AMQ-Script",
       "category": "ui",
       "status": "active",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "updated": "2026-12-23",
       "description": "This hub: browse, filter and install AMQ userscripts and userstyles from inside the game, and request new ones.",
       "install": "https://github.com/Nemesise6/AMQ-Script/raw/main/hub/amqScriptHub.user.js",
@@ -1544,7 +1544,7 @@
       "status": "working",
       "version": "0.37",
       "updated": "2026-12-20",
-      "description": "Room browser: hover a room to see every player (friends, blocked, you in color, invisible friends included), player / spectator count, click the host to open their profile.",
+      "description": "Adds extra functionality to room tiles",
       "install": "https://github.com/kempanator/amq-scripts/raw/main/amqShowRoomPlayers.user.js",
       "source": "https://github.com/kempanator/amq-scripts/blob/main/amqShowRoomPlayers.user.js"
     },
@@ -1700,7 +1700,7 @@
       "status": "working",
       "version": "3.9",
       "updated": "2026-12-02",
-      "description": "Adds a song list window (button below song info in quiz): every song of the game, clickable for its info, with search and export.",
+      "description": "Adds a song list window, accessible with a button below song info while in quiz, each song in the list is clickable for extra information",
       "install": "https://github.com/joske2865/AMQ-Scripts/raw/master/amqSongListUI.user.js",
       "source": "https://github.com/joske2865/AMQ-Scripts/blob/master/amqSongListUI.user.js",
       "note": "AMQ now has a built-in song history in quiz."
@@ -1779,7 +1779,7 @@
       "status": "active",
       "version": "1.4.5",
       "updated": "2026-11-26",
-      "description": "Restyles the whole AMQ interface: translucent dark panels, thin white borders, blurred backgrounds.",
+      "description": "make amq look decent :thumbsup:",
       "install": "https://github.com/mintydudeosu/AMQ-Scripts/raw/main/amqStyling.user.js",
       "source": "https://github.com/mintydudeosu/AMQ-Scripts/blob/main/amqStyling.user.js"
     },
@@ -2014,7 +2014,7 @@
       "status": "active",
       "version": "0.2",
       "updated": "2022-03-02",
-      "description": "Volume control for catbox.moe files opened in the browser.",
+      "description": "Change the volume of catbox.moe files opened in the browser with the mouse wheel; the volume is remembered.",
       "install": "https://github.com/nyamu-amq/amq_scripts/raw/master/catboxVolume.user.js",
       "source": "https://github.com/nyamu-amq/amq_scripts/blob/master/catboxVolume.user.js"
     },
@@ -2084,7 +2084,7 @@
       "status": "active",
       "version": "2026.11.27",
       "updated": "2026-11-27",
-      "description": "Report Nando Demos and Tatoebas heard in game to a shared collection.",
+      "description": "Reports Nando Demos and Tatoebas",
       "install": "https://github.com/LeoCx1000/AMQScripts/raw/master/scripts/NandoDemo.user.js",
       "source": "https://github.com/LeoCx1000/AMQScripts/blob/master/scripts/NandoDemo.user.js"
     },
@@ -2133,7 +2133,7 @@
       "author": "MTAI",
       "repo": null,
       "category": "ui",
-      "status": "working",
+      "status": "active",
       "version": null,
       "updated": "2026-12-12",
       "description": "Restyles the AMQ interface after the Umamusume game UI.",

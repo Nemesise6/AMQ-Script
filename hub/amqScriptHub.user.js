@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AMQ Script Hub
 // @namespace    https://github.com/Nemesise6/AMQ-Script
-// @version      1.0.6
+// @version      1.0.7
 // @description  Browse, filter and install AMQ userscripts and userstyles from inside the game, and request new ones. Open it from the gear menu: "Script Hub".
 // @author       Nemesise
 // @match        https://animemusicquiz.com/*
@@ -31,7 +31,7 @@
     const DATA_URL = `https://raw.githubusercontent.com/${HUB_REPO}/${HUB_BRANCH}/${DATA_PATH}`;
     const REQUEST_LABEL = "script-request";
     const CACHE_HOURS = 1;
-    const VERSION = "1.0.6";
+    const VERSION = "1.0.7";
 
     const W = typeof unsafeWindow !== "undefined" ? unsafeWindow : window;
     if (document.getElementById("loginPage")) return;
@@ -1155,6 +1155,7 @@
             #shModal .modal-dialog { width: 900px; max-width: calc(100vw - 20px); position: relative; }
             #shModal .modal-dialog.shSized .modal-content { height: 100%; display: flex; flex-direction: column; }
             #shModal .modal-dialog.shSized .modal-body { flex: 1 1 auto; min-height: 0; max-height: none; }
+            #shModal .modal-dialog.shSized .modal-header, #shModal .modal-dialog.shSized #shTabs { flex: 0 0 auto; }
             .shResize { position: absolute; z-index: 20; }
             .shResize-n, .shResize-s { left: 10px; right: 10px; height: 8px; cursor: ns-resize; }
             .shResize-e, .shResize-w { top: 10px; bottom: 10px; width: 8px; cursor: ew-resize; }
